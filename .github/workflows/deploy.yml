@@ -1,5 +1,4 @@
 name: Deploy U1 Tasarım Atölyesi
-
 on:
   push:
     branches: [main]
@@ -24,7 +23,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Install dependencies
         run: npm install
       - name: Build app
