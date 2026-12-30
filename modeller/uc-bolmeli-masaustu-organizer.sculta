@@ -1,0 +1,14 @@
+units("mm")
+
+# U1 icin uc bolmeli masaustu organizer tepsisi
+# Dis olculer: 180 x 120 x 35 mm
+# Duvar ve taban: 2.4 mm
+# Ust acik; ic bolmeler tabana birlesik
+
+_dis_kabuk = box(180, 120, 35, z0=0) | shell(2.4, open_top=true)
+_bolme_uzun = box(2.4, 115.2, 28.2, z0=2.4, at=(20, 0, 0))
+_bolme_kisa = box(65.2, 2.4, 28.2, z0=2.4, at=(54.4, 0, 0))
+
+organizer = _dis_kabuk
+  | add(_bolme_uzun)
+  | add(_bolme_kisa)
