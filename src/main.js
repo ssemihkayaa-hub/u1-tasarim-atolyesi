@@ -64,7 +64,7 @@ async function buildModel() {
       previewUrl = URL.createObjectURL(blob);
       const img = document.createElement("img");
       img.src = previewUrl;
-      img.alt = "Sculta tarafından oluşturulan kutu modelinin 3D önizlemesi";
+      img.alt = "Sculta tarafından oluşturulan kutu modelinin model önizlemesi";
       $("preview").replaceChildren(img);
       $("stats").textContent = `Geometri doğrulandı · ${inv.faces} yüz · ${inv.volume.toFixed(1)} mm³ hacim · ${d.width} × ${d.depth} × ${d.height} mm`;
       $("sourceCode").textContent = code;
@@ -97,7 +97,7 @@ downloadButton.addEventListener("click", downloadStl);
 
 try {
   setMessage("Sculta WebAssembly motoru yükleniyor…");
-  engine = await loadSculta(wasmUrl);
+  engine = await loadSculta(fetch(wasmUrl));
   status.textContent = "Sculta hazır";
   status.classList.add("ready");
   buildButton.disabled = false;
