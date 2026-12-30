@@ -1,15 +1,32 @@
 # U1 Tasarım Atölyesi
 
-## Açık kutu — 100 × 150 × 200 mm
+Sculta 3D motoruyla çalışan, iPhone ve Mac tarayıcılarında açılabilen Türkçe modelleme arayüzü.
 
-İlk parametrik model: üstü açık, içi boş, tek parça kutu.
+## Kullanım
 
-- Dış ölçüler: 100 × 150 × 200 mm
-- Duvar kalınlığı: 2.4 mm
-- Taban kalınlığı: 2.4 mm
-- Model dosyası: `modeller/acik-kutu-100x150x200.scad`
+1. GitHub Pages dağıtımı tamamlandığında uygulamayı şu adresten aç: https://ssemihkayaa-hub.github.io/u1-tasarim-atolyesi/
+2. Kutu ölçülerini milimetre olarak gir.
+3. **3D modeli oluştur** düğmesine bas. Sculta modeli tarayıcıda üretir ve geometriyi kontrol eder.
+4. **STL dosyasını indir** ile dosyayı alıp Snapmaker Luban veya kullandığın dilimleyicide aç.
 
-### STL oluşturma
-OpenSCAD'de SCAD dosyasını açın, F6 ile render alın ve File → Export → Export as STL yolunu kullanın.
+İlk örnek: üstü açık, tabanı kapalı, 100 × 150 × 200 mm dış ölçülü kutu; 2.4 mm duvar kalınlığı.
 
-Ölçüler dış ölçüdür. Baskı öncesi dilimleyicide Snapmaker U1 tabla yerleşimini ve malzeme/duvar ayarlarını kontrol edin.
+## Teknik yapı
+
+- sculta-3d WebAssembly paketi; modelleme işlemi kullanıcının tarayıcısında çalışır.
+- Vite ile statik derleme.
+- GitHub Actions ile GitHub Pages dağıtımı.
+- Kaynak arayüz: src/
+- Örnek OpenSCAD kaynak modeli: modeller/acik-kutu-100x150x200.scad
+
+## Geliştirme
+
+Node.js 18 veya üzeri gerekir:
+
+```bash
+npm install
+npm run dev
+npm run build
+```
+
+Sculta motoru: https://github.com/wrong-nebula/sculta
