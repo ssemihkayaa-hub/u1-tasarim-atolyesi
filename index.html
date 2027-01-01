@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#111827" />
-    <meta name="description" content="Sculta motoruyla çalışan U1 Tasarım Atölyesi. Tarayıcıda 3D model oluştur ve STL indir." />
+    <meta name="description" content="Sculta motoruyla çalışan U1 Tasarım Atölyesi. Tarayıcıda 3D model oluştur ve STL veya 3MF indir." />
     <title>U1 Tasarım Atölyesi</title>
   </head>
   <body>
@@ -18,7 +18,7 @@
         <section class="intro">
           <p class="eyebrow">TASARLA · KONTROL ET · İNDİR</p>
           <h1>Fikrini modele dönüştür.</h1>
-          <p>Ölçüleri gir, Sculta modeli oluştursun. STL dosyanı Snapmaker U1'de dilimlemeye hazırla.</p>
+          <p>Ölçüleri gir, Sculta modeli oluştursun. Modeli parmağınla döndür, STL veya 3MF dosyanı Snapmaker U1 için indir.</p>
         </section>
         <section class="workspace">
           <div class="panel controls">
@@ -29,14 +29,18 @@
               <label>Yükseklik<input id="height" type="number" min="10" max="260" value="200" inputmode="decimal"></label>
               <label>Duvar kalınlığı<input id="wall" type="number" min="1" max="10" step="0.2" value="2.4" inputmode="decimal"></label>
             </div>
-            <div class="note">Model üstü açık ve tabanı kapalıdır. Ölçüler dış ölçülerdir.</div>
+            <div class="note">Model üstü açık ve tabanı kapalıdır. Ölçüler dış ölçülerdir. U1 için en fazla 260 mm sınırı uygulanır.</div>
             <button id="buildButton" class="primary" disabled>3D modeli oluştur</button>
-            <button id="downloadButton" class="secondary" disabled>STL dosyasını indir</button>
+            <div class="download-actions">
+              <button id="downloadButton" class="secondary" disabled>STL indir</button>
+              <button id="download3mfButton" class="secondary" disabled>3MF indir</button>
+            </div>
             <p id="message" class="message" aria-live="polite">Sculta motoru yükleniyor…</p>
           </div>
           <div class="panel preview-panel">
-            <div class="panel-heading"><div><span class="step">02</span><h2>3D önizleme</h2></div><span class="live-tag">CANLI</span></div>
-            <div class="preview" id="preview"><div class="placeholder"><div class="cube-icon">◇</div><strong>Model burada görünecek</strong><span>Ölçüleri düzenleyip “3D modeli oluştur” düğmesine bas.</span></div></div>
+            <div class="panel-heading"><div><span class="step">02</span><h2>3D önizleme</h2></div><span class="live-tag">ETKİLEŞİMLİ</span></div>
+            <div class="preview" id="preview"><div class="placeholder"><div class="cube-icon">◇</div><strong>Model burada görünecek</strong><span>Ölçüleri düzenleyip “3D modeli oluştur” düğmesine bas. Parmağınla döndürüp yakınlaştırabilirsin.</span></div></div>
+            <div class="viewer-hint">Tek parmak: döndür · İki parmak: yakınlaştır / kaydır</div>
             <div id="stats" class="stats">Henüz model oluşturulmadı.</div>
           </div>
         </section>
@@ -44,7 +48,7 @@
           <div class="panel-heading"><div><span class="step">03</span><h2>Sculta kodu</h2></div><span class="unit">Sculta-Pipe</span></div>
           <pre id="sourceCode">Model oluşturulduğunda Sculta kodu burada görünecek.</pre>
         </section>
-        <p class="footnote">Model tarayıcında oluşturulur. Ölçüleri ve STL çıktısını üretmek için Sculta'nın WebAssembly motoru kullanılır; Mac'in açık kalması gerekmez.</p>
+        <p class="footnote">Model tarayıcında oluşturulur. Sculta WebAssembly motoru ve Three.js önizlemesi kullanılır; Mac'in açık kalması gerekmez.</p>
       </main>
     </div>
     <script type="module" src="/src/main.js"></script>
